@@ -2,7 +2,10 @@ name: Build abinit-fallbacks with gcc+openmpi
 
 on:
   push:
-    branches: [actions]
+    branches: [develop]
+    paths-ignore: ["**/*.md"]
+  pull_request:
+    branches: [develop]
     paths-ignore: ["**/*.md"]
   workflow_dispatch:
   workflow_call:
