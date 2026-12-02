@@ -3,21 +3,8 @@
 import configparser
 import os
 
-def ConvertVersion2Number(v):   # 8.8 to 808
-    Maj,Min=v.split(".")
-    if len(Min) == 1:
-        Min='0'+Min
-    return Maj+Min
-
-def ConvertNumber2Version(a):   # 812 to 8.12
-    Min=a[-2:]
-    if Min == "00":
-       Min="0"
-    else:
-       if Min[0] == "0" :
-          Min=Min[1]
-    Maj=a[:-2]
-    return "%s.%s" % (Maj,Min)
+def VersionKey(v):   # "9.10" to (9, 10), so that 10.0 > 9.10 > 9.8
+    return tuple(int(n) for n in v.split("."))
 
 
                     ########################################
@@ -40,11 +27,8 @@ class FallbackSequence(object):
             self.cfg.read_dict(config_data)
         else:
             self.cfg.read_string(config_data)
-        self.versions = self.cfg.sections()
-        # search the lastest version
-        self.versions = list(map(ConvertVersion2Number, self.versions))
-        self.versions = sorted(self.versions, reverse=True)
-        self.versions = list(map(ConvertNumber2Version, self.versions))
+        # Abinit versions, the latest first
+        self.versions = sorted(self.cfg.sections(), key=VersionKey, reverse=True)
 
         # Check presence of Abinit version
         self.abinit_version = abinit_version
