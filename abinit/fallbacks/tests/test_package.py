@@ -9,11 +9,9 @@ from abinit.fallbacks.package import FallbackPackage
                     ########################################
 
 
-# Default parameters
-default_cfgdir = os.path.join("config", "specs")
-
-# File specifications for the tests
-yaml_specs_dir = os.path.join("abinit", "fallbacks", "tests")
+# File specifications for the tests, found from this file and not from the
+# current directory, which depends on where pytest is run
+yaml_specs_dir = os.path.dirname(os.path.abspath(__file__))
 
 # Dict specifications for the test
 yaml_specs_dict = dict(
